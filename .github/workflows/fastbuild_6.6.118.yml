@@ -12,10 +12,10 @@ on:
   workflow_dispatch:
     inputs:
       ksu_type:
-        description: 'KernelSU分支(BakaSU/SukiSU Ultra/KernelSU Next/KSU(原版)/无内置KSU,默认BakaSU)'
+        description: 'KernelSU分支'
         required: true
         type: choice
-        default: 'bakasu'
+        default: 'none'
         options:
           - 'bakasu'
           - 'sukisu'
@@ -23,12 +23,12 @@ on:
           - 'ksu'
           - 'none'
       susfs_enable:
-        description: '是否开启susfs(用于增强隐藏环境挂载功能; 可能轻微增加耗电，上游更新导致不稳定时或不需要可关闭)'
+        description: '是否开启susfs'
         required: true
         type: boolean
         default: 'true'
       kpm_enable:
-        description: '是否开启kpm(使用KpatchNext独立实现kpm(支持任意KSU/面具环境); 不需要可保持默认关闭)'
+        description: '是否开启kpm'
         required: true
         type: boolean
         default: 'false'
@@ -42,15 +42,6 @@ on:
         required: true
         type: boolean
         default: 'false'
-      bbr_enable:
-        description: "是否启用bbr算法(优化上行数据,对手机日用无太大意义甚至可能负优化;false关闭,true仅加入算法,default启用算法并设为默认)"
-        required: true
-        type: choice
-        default: 'false'
-        options:
-          - 'false'
-          - 'true'
-          - 'default'
       droidspaces_enable:
         description: '是否启用Droidspaces容器支持(轻量化的完整Linux容器支持;false关闭,standard开启容器+ntsync支持,extend开启更多测试支持项)'
         required: true
@@ -70,16 +61,31 @@ on:
         required: true
         type: boolean
         default: 'true'
-      rekernel_enable:
-        description: '是否启用Re-Kernel支持(与Freezer/NoActive等软件配合, 提升应用冻结能力)'
-        required: true
-        type: boolean
-        default: 'false'
       baseband_guard:
         description: '是否开启内核级基带保护(阻止一切对非用户分区的写入，有效防止格机)'
         required: true
         type: boolean
         default: 'true'
+      linuxkernel:
+        description: '内核级Linux增强兼容'
+        required: true
+        type: boolean
+        default: 'false'
+      wine11beta:
+        description: 'wine11.0兼容层(测试中可能有一些问题)'
+        required: true
+        type: boolean
+        default: 'false'
+      wine10:
+        description: 'wine10兼容层'
+        required: true
+        type: boolean
+        default: 'false'
+      honemengkernel:
+        description: '内嵌鸿蒙内核1.13.0'
+        required: true
+        type: boolean
+        default: 'flase'
       ccache_update:
         description: '更新ccache缓存(将本次编译生成的ccache缓存覆盖至仓库缓存，在更改编译配置、源码或需要刷新缓存时开启)'
         required: true
