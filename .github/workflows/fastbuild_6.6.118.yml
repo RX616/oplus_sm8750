@@ -67,22 +67,27 @@ on:
         type: boolean
         default: 'true'
       linuxkernel:
-        description: '内核级Linux增强兼容'
+        description: '内核级 Linux 增强兼容'
         required: true
         type: boolean
         default: 'false'
       wine11beta:
-        description: 'wine11.0兼容层(测试中可能有一些问题)'
+        description: 'wine11.0 兼容层(测试中可能有一些问题)'
         required: true
         type: boolean
         default: 'false'
       wine10:
-        description: 'wine10兼容层'
+        description: 'wine10.0 兼容层'
+        required: true
+        type: boolean
+        default: 'false'
+      Java:
+        description: '内核级 Java 虚拟机兼容'
         required: true
         type: boolean
         default: 'false'
       honemengkernel:
-        description: '内嵌鸿蒙内核1.13.0'
+        description: '内嵌鸿蒙内核 1.13.0'
         required: true
         type: boolean
         default: 'flase'
